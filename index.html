@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Razi Haider</title>
+<meta name="description" content="Resume of Mohammad Razi Haider: Power BI Developer, data analytics and business intelligence.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky profile column on the left, work history and projects on the right; stacks on phones. */
+:root {
+  color-scheme: light;
+  --bg: #f6f7f8;
+  --surface: #ffffff;
+  --fg: #16202a;
+  --muted: #55626f;
+  --line: #d9dee3;
+  --accent: #0b5a8f;
+  --accent-soft: #e3eef6;
+  --tag-bg: #eef1f4;
+  --font-display: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f151b; --surface: #161e26; --fg: #e8edf1; --muted: #9fadba; --line: #2a3541;
+    --accent: #6cb4e4; --accent-soft: #19313f; --tag-bg: #202b36; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f151b; --surface: #161e26; --fg: #e8edf1; --muted: #9fadba; --line: #2a3541;
+  --accent: #6cb4e4; --accent-soft: #19313f; --tag-bg: #202b36; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 15px; line-height: 1.6; }
+.wrap {
+  max-width: 1120px; margin: 0 auto;
+  padding-block: 32px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 40px; align-items: start;
+}
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; text-wrap: balance; margin: 0; }
+h1 { font-size: 2rem; line-height: 1.15; }
+h2 { font-size: 0.78rem; font-family: var(--font-body); text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); font-weight: 600; margin-bottom: 12px; }
+h3 { font-size: 1.15rem; line-height: 1.3; }
+p { margin: 0 0 10px; }
+ul { margin: 0; padding-left: 1.1rem; }
+li { margin-bottom: 6px; }
+a { color: var(--accent); }
+
+.side { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.role { color: var(--muted); margin-top: 6px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px; min-width: 0; }
+.contact { display: flex; flex-direction: column; gap: 10px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.row span { font-family: var(--font-mono); font-size: 0.85rem; overflow-wrap: anywhere; min-width: 0; user-select: all; }
+button.copy {
+  font: inherit; font-size: 0.75rem; padding: 3px 9px; border-radius: 4px; cursor: pointer;
+  background: var(--accent-soft); color: var(--accent); border: 1px solid var(--line); flex: none;
+}
+button.copy:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
+dt { color: var(--muted); }
+dd { margin: 0; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; list-style: none; }
+.tags li { background: var(--tag-bg); border-radius: 4px; padding: 2px 9px; font-size: 0.82rem; margin: 0; }
+.cert li { margin-bottom: 8px; }
+
+.main { display: flex; flex-direction: column; gap: 34px; min-width: 0; }
+.lead { font-size: 1.02rem; }
+.job { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 4px 20px; padding: 10px 0; border-top: 1px solid var(--line); }
+.job:first-of-type { border-top: 0; padding-top: 0; }
+.when { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
+.where { font-weight: 600; }
+.proj { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; margin-bottom: 18px; }
+.proj header { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; align-items: baseline; margin-bottom: 4px; }
+.proj .meta { color: var(--muted); font-size: 0.9rem; margin-bottom: 12px; }
+.proj .badge { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 4px; padding: 2px 9px; font-size: 0.8rem; margin: 0 0 12px; }
+.proj h4 { margin: 14px 0 6px; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.stack { color: var(--muted); font-size: 0.88rem; margin-top: 10px; }
+.stack b { color: var(--fg); font-weight: 600; }
+.theme { position: fixed; right: max(12px, env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
+.theme button { font: inherit; font-size: 0.8rem; padding: 6px 12px; border-radius: 999px; cursor: pointer; background: var(--surface); color: var(--fg); border: 1px solid var(--line); }
+
+@media (max-width: 860px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .side { position: static; }
+  .job { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) { button { transition: background 0.15s; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <aside class="side">
+    <div>
+      <h1>Mohammad Razi Haider</h1>
+      <div class="role">Power BI Developer / Automation<br>Data Analytics &amp; Business Intelligence</div>
+    </div>
+
+    <section class="card">
+      <h2>Contact</h2>
+      <div class="contact">
+        <div class="row"><span id="em">razihaider2005@gmail.com</span><button class="copy" data-t="em">Copy</button></div>
+        <div class="row"><span id="p1">+966 503670879</span><button class="copy" data-t="p1">Copy</button></div>
+        <div class="row"><span id="p2">+91 9883275637</span><button class="copy" data-t="p2">Copy</button></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Education</h2>
+      <p><b>Bachelor of Engineering (Computer Science)</b><br>Maulana Azad College of Engineering and Technology, first class</p>
+    </section>
+
+    <section class="card">
+      <h2>Certifications</h2>
+      <ul class="cert">
+        <li>PL-300 Microsoft Power BI Data Analyst</li>
+        <li>Azure Data Engineer Associate</li>
+        <li>ODI Certified</li>
+        <li>Oracle Business Intelligence Foundation Suite 11g Essentials</li>
+        <li>ITIL Certified</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Technology</h2>
+      <ul class="tags">
+        <li>Power BI</li><li>DAX</li><li>Power Query</li><li>Data modeling</li><li>Tableau</li>
+        <li>OBIEE / BI Publisher</li><li>Informatica</li><li>Primavera P6</li><li>Azure Data Factory</li>
+        <li>SQL / PL-SQL</li><li>Python (Pandas)</li><li>React JS</li><li>Node.js</li><li>.Net</li>
+        <li>SQL Server</li><li>Oracle 12c</li><li>PostgreSQL</li><li>Snowflake</li><li>UNIX / Windows</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Personal</h2>
+      <dl>
+        <dt>Nationality</dt><dd>Indian</dd>
+        <dt>Marital status</dt><dd>Married</dd>
+        <dt>Iqama</dt><dd>Transferable</dd>
+      </dl>
+    </section>
+  </aside>
+
+  <main class="main">
+    <section>
+      <h2>Profile</h2>
+      <p class="lead">14 years of experience in Data Analytics, Business Intelligence, data warehousing and ETL, integrating Microsoft and Oracle systems. Proficient in Power BI, Tableau and OBIEE, turning complex datasets into dashboards and reports that support strategic business decisions.</p>
+      <p>Committed to data integrity through data warehousing and ETL, bridging data across Microsoft, Oracle and other systems. Strong leadership under tight deadlines, with the ability to explain complex technical concepts clearly to non-technical stakeholders.</p>
+    </section>
+
+    <section>
+      <h2>Work experience</h2>
+      <div class="job"><div class="when">Oct 2025 – Present</div><div><div class="where">Egis Group, Saudi Arabia</div><div>Power BI Developer / Automation on the Matarat Holding P&amp;TA dashboards</div></div></div>
+      <div class="job"><div class="when">Sep 2011 – Sep 2025</div><div><div class="where">Ericsson Global Services India Pvt Ltd</div><div>DWH / Power BI Architect and Automation</div></div></div>
+      <div class="job"><div class="when">Jun 2006 – Sep 2011</div><div><div class="where">Tech Mahindra Limited, Kolkata</div></div></div>
+    </section>
+
+    <section>
+      <h2>Data analytics and Power BI expertise</h2>
+      <ul>
+        <li>Builds interactive dashboards and reports in Power BI on large datasets, validated against source systems.</li>
+        <li>Designed infrastructure project dashboards using Power BI, SQL Server, Oracle Database and SharePoint.</li>
+        <li>Data preparation, modelling and blending from many sources using Append, Merge, Union and Intersect.</li>
+        <li>DAX for calculated columns, measures and business logic (SUMX, CALCULATE, FILTER, ALLEXCEPT and more).</li>
+        <li>Row-Level Security for role-based data access; scheduled refresh and publishing to Power BI Service, Apps and Teams.</li>
+        <li>Wide range of visuals: cards, bar and line charts, scatter, waterfall, bullet graphs, treemaps, heatmaps and custom visuals.</li>
+        <li>Tableau dashboards with dual axis charts, parameters, table calculations, filters, sets and groups.</li>
+        <li>Hierarchies, calculated fields and drill-down interactivity; user authentication and data-level security.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Project experience</h2>
+
+      <article class="proj">
+        <header><h3>Matarat Holding (via Egis Group), Saudi Arabia</h3><span class="when">Oct 2025 – present</span></header>
+        <div class="meta">P&amp;TA Dashboards and Cost Estimation Tool · Power BI Developer / Automation</div>
+        <p>Full Life Cycle Dashboard: one Power BI view of project progress, cost and schedule performance across all OpCos, from planning and tender through design, execution and handover. Includes Project Card and Executive Dashboard pages, On-Time status analysis, and cost KPIs such as original contract value, estimate at completion, approved variation orders, paid, outstanding and remaining amounts. A Cost Estimation Tool built with React JS, Node.js, Python APIs and SQL Server supports validated cost estimates.</p>
+        <h4>Responsibilities</h4>
+        <ul>
+          <li>Designed and enhanced the dashboard, including the Project Card and Executive Dashboard pages and a consistent page template.</li>
+          <li>Built Reporting Year, Reporting Month and OpCo slicers, and drill-through from stage charts to project pages.</li>
+          <li>Introduced On-Time status analysis (On Time, Delayed, Troubled) with planned vs actual progress, SPI and CPI.</li>
+          <li>Cleaned and loaded stage and OpCo data with Power Query; developed DAX measures for project counts, amounts, budget use, payments and schedule performance.</li>
+          <li>Enhancing the Master Schedule Dashboard and implementing weekly and monthly milestone reporting.</li>
+          <li>Extracted and modelled schedule data from Primavera P6 and aviation/airport systems.</li>
+          <li>Integrating the PMIS reporting dashboard by consolidating data from all OpCos.</li>
+          <li>Developed the Cost Estimation Tool with React JS, Node.js and Python APIs on SQL Server; integrated four use cases and validated the estimates.</li>
+          <li>Used AI-assisted development (Claude with the Power BI MCP server) to create and validate DAX measures and semantic model objects.</li>
+          <li>Automated monthly consolidation and validation of all OpCo data with Python scripts.</li>
+        </ul>
+        <div class="stack"><b>Tools:</b> Power BI Desktop and Service, Power Query, DAX, React JS, Claude AI (Power BI MCP) · <b>Back end:</b> SQL Server, Python, Node.js</div>
+      </article>
+
+      <article class="proj">
+        <header><h3>C-Point, USA</h3><span class="when">Jan 2025 – Sep 2025</span></header>
+        <div class="meta">Tableau to Power BI Migration · DWH / Power BI Architect / Automation</div>
+        <ul>
+          <li>Standardized KPIs and metrics so reporting stayed consistent across Power BI dashboards and datasets.</li>
+          <li>Automated data refresh and monitoring in Power BI Service, replacing manual Tableau extract updates.</li>
+          <li>Consolidated fragmented Tableau dashboards into unified, interactive Power BI reports.</li>
+          <li>Reduced report delivery time by 30% by optimizing DAX and using reusable datasets.</li>
+          <li>Migrated Tableau storyboards to Power BI with drill-through and tooltips.</li>
+          <li>Audited both environments for data governance and access control; applied RLS with Azure AD.</li>
+          <li>Built custom themes and templates; took part in UAT and gave post-migration support.</li>
+        </ul>
+        <div class="stack"><b>Tools:</b> Power BI Desktop and Service · <b>Back end:</b> Snowflake · <b>Environment:</b> Windows 10</div>
+      </article>
+
+      <article class="proj">
+        <header><h3>Mobily, Saudi Arabia</h3></header>
+        <div class="meta">Service PI &amp; Automation · DWH / Power BI Architect / Automation</div>
+        <p class="badge">All Star Award 2024-Q2, Ericsson</p>
+        <p>A Power BI dashboard monitoring 180 KPIs across all regions, cities, sites and areas in the Kingdom, showing Ericsson, Huawei and Nokia service performance in the approved format, with real-time monitoring and a vendor-agnostic view for the customer.</p>
+        <ul>
+          <li>End-to-end delivery from telecom source system to Power BI report, loading SQL Server with SSIS.</li>
+          <li>Validated requirements from the HLD, designed the data model and built reports with graphs, slicers and maps.</li>
+          <li>Set up user authentication, permissions and data-level security for different customer units.</li>
+          <li>Took part in cycle testing, regression testing and UAT.</li>
+        </ul>
+        <div class="stack"><b>Tools:</b> Power BI Desktop and Service · <b>Back end:</b> SSIS, SQL Server</div>
+      </article>
+
+      <article class="proj">
+        <header><h3>Ericsson Market Area</h3></header>
+        <div class="meta">Market Area Digitalisation &amp; Automation · DWH / Power BI Architect / Automation</div>
+        <p class="badge">Partnership Award 2023, Ericsson (CEO)</p>
+        <p>A BI solution integrating Salesforce, Workforce Management and financial data into one Power BI model. It replaced manual Excel reporting using Power BI, PL/SQL and Python, so management can follow sales, service and finance metrics.</p>
+        <ul>
+          <li>Migrated Tableau reports to Power BI and built the visualizations and DAX queries.</li>
+          <li>Published reports to Power BI Service; set up incremental refresh and role-based security.</li>
+          <li>Took part in cycle testing, regression testing and UAT.</li>
+        </ul>
+        <div class="stack"><b>Tools:</b> Power BI, Python · <b>Back end:</b> SQL Server</div>
+      </article>
+
+      <article class="proj">
+        <header><h3>Ecorys India Pvt. Ltd.</h3></header>
+        <div class="meta">ITCN Dashboard, Urban95 · Dashboard Developer</div>
+        <p>A monitoring and evaluation dashboard comparing physical and financial progress, KPIs and milestones of Urban95 projects against their timelines.</p>
+        <ul>
+          <li>Database management and integration.</li>
+          <li>Refurbishment and fine-tuning of the centralized project monitoring dashboard.</li>
+          <li>Monthly web analysis and progress reports; study of the existing MIS.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+</div>
+
+<div class="theme"><button id="mode" type="button">Dark / light</button></div>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  function isDark() {
+    var t = root.getAttribute("data-theme");
+    if (t) return t === "dark";
+    return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches;
+  }
+  document.getElementById("mode").addEventListener("click", function () {
+    root.setAttribute("data-theme", isDark() ? "light" : "dark");
+  });
+  document.querySelectorAll("button.copy").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var el = document.getElementById(b.getAttribute("data-t"));
+      var done = function () { b.textContent = "Copied"; setTimeout(function () { b.textContent = "Copy"; }, 1500); };
+      var fallback = function () {
+        var r = document.createRange(); r.selectNodeContents(el);
+        var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+        b.textContent = "Selected"; setTimeout(function () { b.textContent = "Copy"; }, 1500);
+      };
+      try {
+        navigator.clipboard.writeText(el.textContent).then(done, fallback);
+      } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
+</body>
+</html>
